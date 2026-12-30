@@ -1,0 +1,26 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        # The ones ending in "intel" are Intel Macs; the others have an Apple chip.
+        os: [macos-15, macos-15-intel, macos-26, macos-26-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: zsh install.sh "$RUNNER_TEMP/Apps"
+      - run: codesign --verify --strict "$RUNNER_TEMP/Apps/Perch.app"
+      - name: Check that Perch is still running
+        run: sleep 5; pgrep -fl "Apps/Perch.app/Contents/MacOS/Perch"
+      - name: Print the readings
+        run: swift run -c release PerchCheck

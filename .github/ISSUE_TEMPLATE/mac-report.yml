@@ -1,0 +1,35 @@
+name: Tell us how it works on your Mac
+description: Help everyone with the same Mac, even if everything works
+title: "Mac report: "
+body:
+  - type: input
+    id: mac
+    attributes:
+      label: Your Mac
+      description: Apple menu > About This Mac
+      placeholder: MacBook Pro 14-inch (M3)
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "26.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: temperatures
+    attributes:
+      label: Do the CPU and GPU temperatures show?
+      options:
+        - Both show
+        - Only one shows
+        - Neither shows
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What works, and what doesn't?
+    validations:
+      required: true

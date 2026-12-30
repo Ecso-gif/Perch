@@ -1,0 +1,35 @@
+name: Something doesn't work
+description: Tell us about a problem with Perch
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please don't include passwords or personal details. For a security problem, use the private form on the Security tab instead.
+  - type: input
+    id: mac
+    attributes:
+      label: Your Mac
+      description: Apple menu > About This Mac
+      placeholder: MacBook Air (M2)
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "15.5"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What did you click, and what did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: messages
+    attributes:
+      label: Messages from Terminal
+      description: Only if the install failed. Paste the last lines here.
+      render: text
